@@ -19,6 +19,15 @@ export default function Lightbox({ images, index, title, onChange, onClose }) {
     };
   });
 
+  // Qonşu şəkilləri əvvəlcədən yüklə ki, ox ilə keçəndə gözləmək lazım olmasın
+  useEffect(() => {
+    if (n < 2) return;
+    [1, -1].forEach((d) => {
+      const img = new Image();
+      img.src = images[(index + d + n) % n].full;
+    });
+  }, [index, n, images]);
+
   const text = encodeURIComponent(`Salam! "${title}" kateqoriyasından ${index + 1} nömrəli işlə maraqlanıram.`);
 
   return (
@@ -28,7 +37,7 @@ export default function Lightbox({ images, index, title, onChange, onClose }) {
         <button className="lb-btn lb-prev" onClick={(e) => { e.stopPropagation(); go(-1); }} aria-label="Əvvəlki">‹</button>
       )}
       <figure onClick={(e) => e.stopPropagation()}>
-        <img src={images[index]} alt={`${title} ${index + 1}`} />
+        <img src={images[index].full} alt={`${title} ${index + 1}`} decoding="async" />
         <figcaption>
           <span>{index + 1} / {n}</span>
           <a href={`https://wa.me/${WHATSAPP}?text=${text}`} target="_blank" rel="noreferrer">

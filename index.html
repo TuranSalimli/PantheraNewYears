@@ -7,7 +7,16 @@
     <meta name="description" content="Panthera Floral Studio Yeni İl kataloqu: Exteryer dizaynı, Şam Ağacları və Bəzək və aksesuar." />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+    <!-- Şriftlər səhifənin göstərilməsini bloklamır: əvvəlcə ehtiyat şrift, sonra Gilda/Jost -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@400;500&display=swap" rel="stylesheet" />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

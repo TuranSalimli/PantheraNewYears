@@ -3,21 +3,33 @@
 // yoxdursa qovluqdakı ilk şəkil qapaq olur.
 // Yeni kateqoriya: yeni qovluq yaradın və aşağıya bir sətir əlavə edin.
 
-const modules = import.meta.glob(
-  '/src/assets/categories/**/*.{jpg,jpeg,png,webp,avif}',
-  { eager: true, query: '?url', import: 'default' }
-);
+import manifest from '../assets/optimized/manifest.json';
 
-const basename = (p) => p.split('/').pop();
+// Orijinal şəkillər src/assets/categories/ qovluğunda qalır; sayta isə
+// `npm run optimize` (build zamanı avtomatik) ilə yaradılan yüngül WebP versiyaları
+// qoşulur: thumb (kataloq/qalereya) və full (lightbox).
+const urls = import.meta.glob('/src/assets/optimized/**/*.webp', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+const url = (folder, kind, name) => urls[`/src/assets/optimized/${folder}/${kind}/${name}.webp`];
+
+const toImage = (folder, m) => ({
+  thumb: url(folder, 'thumb', m.name),
+  full: url(folder, 'full', m.name),
+  tw: m.thumb.w,
+  th: m.thumb.h,
+  fw: m.full.w,
+  fh: m.full.h,
+});
 
 function load(folder) {
-  const entries = Object.entries(modules)
-    .filter(([path]) => path.includes(`/categories/${folder}/`))
-    .sort(([a], [b]) => basename(a).localeCompare(basename(b), undefined, { numeric: true }));
-
-  const coverEntry = entries.find(([p]) => /^cover\./i.test(basename(p)));
-  const images = entries.filter(([p]) => p !== coverEntry?.[0]).map(([, url]) => url);
-  const cover = coverEntry ? coverEntry[1] : images[0] || null;
+  const list = manifest[folder] || [];
+  const coverItem = list.find((m) => /^cover$/i.test(m.name));
+  const images = list.filter((m) => m !== coverItem).map((m) => toImage(folder, m));
+  const cover = coverItem ? toImage(folder, coverItem) : images[0] || null;
   return { cover, images };
 }
 

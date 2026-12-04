@@ -15,9 +15,17 @@ export default function Category({ category }) {
 
       {images.length > 0 ? (
         <div className="grid">
-          {images.map((src, i) => (
-            <button key={src} className="tile" onClick={() => setOpen(i)} aria-label={`${title} ${i + 1}`}>
-              <img src={src} alt={`${title} ${i + 1}`} loading="lazy" />
+          {images.map((img, i) => (
+            <button key={img.thumb} className="tile" onClick={() => setOpen(i)} aria-label={`${title} ${i + 1}`}>
+              <img
+                src={img.thumb}
+                width={img.tw}
+                height={img.th}
+                alt={`${title} ${i + 1}`}
+                // İlk sətir (4 şəkil) dərhal, qalanları sürüşdürdükcə yüklənir
+                loading={i < 4 ? 'eager' : 'lazy'}
+                decoding="async"
+              />
             </button>
           ))}
         </div>

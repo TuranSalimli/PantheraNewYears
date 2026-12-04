@@ -17,6 +17,10 @@ src/assets/categories/
   accessories/     Bəzək və aksesuar
 ```
 - Şəkilləri (jpg, png, webp) uyğun qovluğa atın, saytda avtomatik görünəcək.
+- Orijinal şəkillər olduğu kimi qalır. `npm run dev` və `npm run build` zamanı onlardan yüngül WebP versiyaları
+  (kiçik önizləmə + lightbox üçün böyük şəkil) avtomatik yaradılır və `src/assets/optimized/` qovluğuna yazılır.
+  Bu qovluğu əl ilə dəyişməyin, amma yeni şəkil əlavə edəndən sonra onu da git-ə daxil edin.
+- İstəsəniz yalnız şəkilləri yeniləmək üçün: `npm run optimize`.
 - Fayl adlarına görə sıralanır: `01.jpg`, `02.jpg`, ...
 - **Qapaq şəkli:** qovluqda `cover.jpg` varsa ana səhifədə o göstərilir (qalereyada görünmür).
   Yoxdursa, qovluqdakı ilk şəkil qapaq olur.

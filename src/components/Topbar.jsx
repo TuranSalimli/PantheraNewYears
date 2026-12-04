@@ -8,7 +8,8 @@ function SnowBand() {
   useEffect(() => {
     const c = ref.current;
     const ctx = c.getContext('2d');
-    let W, H, raf;
+    let W, H;
+    let raf = 0;
     const resize = () => {
       W = c.width = c.parentElement.clientWidth;
       H = c.height = c.parentElement.clientHeight;
@@ -24,7 +25,7 @@ function SnowBand() {
       d: Math.random() * Math.PI * 2,
     }));
 
-    const draw = () => {
+    const frame = () => {
       ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = 'rgba(255,255,255,.8)';
       flakes.forEach((f) => {
@@ -39,12 +40,35 @@ function SnowBand() {
         ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
         ctx.fill();
       });
-      raf = requestAnimationFrame(draw);
     };
-    draw();
+    const loop = () => {
+      frame();
+      raf = requestAnimationFrame(loop);
+    };
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(loop);
+    };
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+    };
+
+    // Hərəkəti azaltmaq istəyən istifadəçilər üçün qar animasiyasız, statik çəkilir
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let io;
+    if (reduce) {
+      frame();
+      window.addEventListener('resize', frame);
+    } else {
+      // Zolaq ekrandan çıxanda (aşağı sürüşdürəndə) animasiya dayanır, CPU boşa işləmir
+      io = new IntersectionObserver(([entry]) => (entry.isIntersecting ? start() : stop()));
+      io.observe(c);
+    }
 
     return () => {
-      cancelAnimationFrame(raf);
+      stop();
+      io?.disconnect();
+      window.removeEventListener('resize', frame);
       window.removeEventListener('resize', resize);
     };
   }, []);
